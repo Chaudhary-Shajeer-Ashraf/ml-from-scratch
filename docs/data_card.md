@@ -43,11 +43,21 @@ describe areas, not individual people.
 
 ## Optical Recognition of Handwritten Digits
 
-- **Used in:** `scripts/demo_softmax_regression.py`, `notebooks/02_optimisers.ipynb` and
-  the softmax regression tests
+- **Used in:** `scripts/demo_softmax_regression.py`, `scripts/demo_pca.py`,
+  `notebooks/02_optimisers.ipynb`, and the softmax regression and PCA tests
 - **Source:** bundled with scikit-learn, `sklearn.datasets.load_digits`
 - **Content:** 1,797 images of 8×8 pixels with values from 0 to 16, no missing values, and
   174 to 183 images per digit.
 - **Known problems:** the images come from only 13 writers. A random split puts the same
   writers in the training and test sets, so accuracy for new writers may be lower.
+- **Use in this project:** comparing algorithms only.
+
+## Iris
+
+- **Used in:** `scripts/demo_pca.py` and the PCA tests
+- **Source:** bundled with scikit-learn, `sklearn.datasets.load_iris`
+- **Content:** 150 flowers, 50 from each of three species, with 4 measurements in
+  centimetres and no missing values.
+- **Known problems:** the dataset is very small and contains one duplicate row. Petal
+  length and petal width are strongly correlated (0.96).
 - **Use in this project:** comparing algorithms only.

@@ -13,7 +13,7 @@ and logistic and softmax regression within 1e-5.
 | M1 | Package scaffold, CI, docs skeleton | Done |
 | M2 | Linear, ridge and lasso regression | Done |
 | M3 | Logistic and softmax regression, optimisers | Done |
-| M4 | PCA, k-means, Gaussian mixture models | Planned |
+| M4 | PCA, k-means, Gaussian mixture models | In progress |
 | M5 | Multilayer perceptron with backpropagation, gradient checks | Planned |
 | M6 | Documentation and results | Planned |
 

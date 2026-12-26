@@ -18,6 +18,7 @@ nav:
       - Logistic regression: derivations/logistic-regression.md
       - Softmax regression: derivations/softmax-regression.md
       - Optimisers: derivations/optimisers.md
+      - Principal component analysis: derivations/pca.md
   - Data card: data_card.md
   - Decisions:
       - "0001: Tooling and structure": adr/0001-tooling-and-structure.md
