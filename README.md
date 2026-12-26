@@ -1,7 +1,7 @@
 # ML from Scratch
 
 Core machine learning algorithms implemented in NumPy, with mathematical derivations and
-tests against scikit-learn.
+tests against scikit-learn and SciPy.
 
 **Status:** in progress. The linear models match scikit-learn within 1e-6 in the tests,
 and logistic and softmax regression within 1e-5.
@@ -13,7 +13,7 @@ and logistic and softmax regression within 1e-5.
 | M1 | Package scaffold, CI, docs skeleton | Done |
 | M2 | Linear, ridge and lasso regression | Done |
 | M3 | Logistic and softmax regression, optimisers | Done |
-| M4 | PCA, k-means, Gaussian mixture models | In progress |
+| M4 | PCA, k-means, Gaussian mixture models | Done |
 | M5 | Multilayer perceptron with backpropagation, gradient checks | Planned |
 | M6 | Documentation and results | Planned |
 
@@ -61,6 +61,27 @@ tuned SGD is just as good, and lowering the learning rate over time matters more
 ![Gap to the minimum for each optimiser on digits](docs/images/optimisers_digits.png)
 
 Details are in the [optimiser report](notebooks/02_optimisers.ipynb).
+
+### Compression and clustering
+
+PCA keeps 88.9% of the variance of unseen digit images with 20 numbers instead of 64. Its
+components and variances match scikit-learn within 1e-8.
+
+Clusters were compared with true labels that the models never saw. The adjusted Rand index
+is 1 for perfect agreement and about 0 for random clusters. Values are averages over 10
+seeds.
+
+| Data | K-means | Our Gaussian mixture | scikit-learn Gaussian mixture |
+|---|---|---|---|
+| Iris | 0.730 | 0.904 | 0.904 |
+| Digits, 20 PCA components | 0.669 | 0.751 | 0.739 |
+
+On Digits, scikit-learn ranges from 0.649 to 0.847 depending on the seed, so the small
+difference is not an advantage. From the same start, both give the same result.
+
+The pages on [PCA](docs/derivations/pca.md), [k-means](docs/derivations/k-means.md) and
+[Gaussian mixtures](docs/derivations/gaussian-mixture.md) contain the maths, more results
+and limitations.
 
 ## How to run
 
