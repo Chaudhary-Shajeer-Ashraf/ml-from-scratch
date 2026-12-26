@@ -4,6 +4,7 @@ Newest entries go at the top.
 
 | Date | Milestone / step | What changed | Verified | Next step |
 |---|---|---|---|---|
+| 2026-12-26 | M2 / ridge regression | Closed-form ridge, shared `LinearModel` base class, derivation page and demo script | 31 tests pass, 100% coverage; lint, types and docs build pass | Lasso regression |
 | 2026-12-26 | M2 / linear regression | Normal equation, gradient descent, derivation page and demo script | 20 tests pass, 100% coverage; lint, types and docs build pass | Ridge regression |
 | 2026-12-26 | M1 / environment | Conda environment for Python, with packages from `uv.lock`; ADR-0001 accepted | Lint, types, 7 smoke tests and docs build pass in the new environment | Plan M2 (linear models) |
 | 2026-12-26 | M1 / scaffold | Package layout, tooling, CI workflow, docs skeleton, ADR-0001, MIT license | Lint, types, 7 smoke tests and docs build pass locally; CI has not run yet | Confirm CI passes, then accept M1 |

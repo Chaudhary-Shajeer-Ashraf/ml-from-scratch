@@ -4,12 +4,10 @@ The derivation is in ``docs/derivations/linear-regression.md``.
 """
 
 import warnings
-from typing import Self
 
 import numpy as np
-from numpy.typing import NDArray
 
-Array = NDArray[np.float64]
+from mlscratch.linear_models._base import Array, LinearModel
 
 
 def squared_loss(x: Array, y: Array, w: Array) -> float:
@@ -24,7 +22,7 @@ def squared_loss_gradient(x: Array, y: Array, w: Array) -> Array:
     return gradient
 
 
-class LinearRegression:
+class LinearRegression(LinearModel):
     """Linear regression with an intercept.
 
     Args:
@@ -40,8 +38,6 @@ class LinearRegression:
         loss_history_: Loss before each gradient descent step (empty for ``"normal"``).
     """
 
-    coef_: Array
-    intercept_: float
     loss_history_: list[float]
 
     def __init__(
@@ -59,30 +55,11 @@ class LinearRegression:
         self.max_iter = max_iter
         self.tol = tol
 
-    def fit(self, x: Array, y: Array) -> Self:
-        """Learn the weights from features of shape (n, d) and targets of shape (n,)."""
-        if x.ndim != 2 or y.shape != (x.shape[0],):
-            raise ValueError(
-                f"expected shapes (n, d) and (n,), got {x.shape} and {y.shape}"
-            )
-        # Centring removes the intercept from the problem, so we solve for w alone.
-        x_mean, y_mean = x.mean(axis=0), float(y.mean())
-        x_centred, y_centred = x - x_mean, y - y_mean
-
+    def _solve(self, x: Array, y: Array) -> Array:
         self.loss_history_ = []
         if self.method == "normal":
-            self.coef_ = self._solve_normal_equation(x_centred, y_centred)
-        else:
-            self.coef_ = self._run_gradient_descent(x_centred, y_centred)
-        self.intercept_ = y_mean - float(x_mean @ self.coef_)
-        return self
-
-    def predict(self, x: Array) -> Array:
-        """Return predictions for features of shape (n, d)."""
-        if not hasattr(self, "coef_"):
-            raise RuntimeError("call fit before predict")
-        predictions: Array = x @ self.coef_ + self.intercept_
-        return predictions
+            return self._solve_normal_equation(x, y)
+        return self._run_gradient_descent(x, y)
 
     def _solve_normal_equation(self, x: Array, y: Array) -> Array:
         if np.linalg.matrix_rank(x) < x.shape[1]:
@@ -109,6 +86,6 @@ class LinearRegression:
         warnings.warn(
             f"gradient descent did not converge in {self.max_iter} steps",
             RuntimeWarning,
-            stacklevel=3,
+            stacklevel=4,
         )
         return w

@@ -84,5 +84,5 @@ check that:
 ## Limitations
 
 - Squared error gives outliers a large influence.
-- The normal equation is rejected when features are linearly dependent. Ridge regression
-  handles that case.
+- The normal equation is rejected when features are linearly dependent.
+  [Ridge regression](ridge-regression.md) handles that case.
