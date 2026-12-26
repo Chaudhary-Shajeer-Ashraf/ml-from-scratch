@@ -43,7 +43,8 @@ describe areas, not individual people.
 
 ## Optical Recognition of Handwritten Digits
 
-- **Used in:** `scripts/demo_softmax_regression.py` and the softmax regression tests
+- **Used in:** `scripts/demo_softmax_regression.py`, `notebooks/02_optimisers.ipynb` and
+  the softmax regression tests
 - **Source:** bundled with scikit-learn, `sklearn.datasets.load_digits`
 - **Content:** 1,797 images of 8×8 pixels with values from 0 to 16, no missing values, and
   174 to 183 images per digit.
