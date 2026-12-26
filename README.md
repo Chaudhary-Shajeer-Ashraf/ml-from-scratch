@@ -10,7 +10,7 @@ results to report.
 
 | Milestone | Content | Status |
 |---|---|---|
-| M1 | Package scaffold, CI, docs skeleton | In progress |
+| M1 | Package scaffold, CI, docs skeleton | Done |
 | M2 | Linear, ridge and lasso regression | Planned |
 | M3 | Logistic and softmax regression, optimisers | Planned |
 | M4 | PCA, k-means, Gaussian mixture models | Planned |
@@ -19,9 +19,12 @@ results to report.
 
 ## How to run
 
-Requires [uv](https://docs.astral.sh/uv/) and `make`.
+Requires [conda](https://conda-forge.org/download/), [uv](https://docs.astral.sh/uv/) and
+`make`. Conda provides Python, and uv installs the exact package versions from `uv.lock`.
 
 ```bash
+make env
+conda activate ml-from-scratch
 make setup
 make lint test
 make docs-serve

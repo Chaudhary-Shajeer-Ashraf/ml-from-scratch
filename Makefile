@@ -1,7 +1,14 @@
-.PHONY: setup format lint test docs docs-serve
+.PHONY: env setup format lint test docs docs-serve
+
+ENV_NAME := ml-from-scratch
+
+env:  ## Create the conda environment and point uv at it
+	conda env create -f environment.yml
+	conda env config vars set -n $(ENV_NAME) \
+		UV_PROJECT_ENVIRONMENT="$$(conda run -n $(ENV_NAME) printenv CONDA_PREFIX)"
 
 setup:  ## Install dependencies and git hooks
-	uv sync --locked
+	uv sync --locked --inexact
 	uv run pre-commit install
 
 format:  ## Format code and apply safe lint fixes

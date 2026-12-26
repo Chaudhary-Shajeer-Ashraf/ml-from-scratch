@@ -1,0 +1,7 @@
+# Provides Python only. uv installs the packages from uv.lock into this environment.
+name: ml-from-scratch
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12

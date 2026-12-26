@@ -1,6 +1,6 @@
 # ADR-0001: Tooling and structure
 
-- **Status:** proposed
+- **Status:** accepted
 - **Date:** 2026-12-26
 
 ## Context
@@ -12,7 +12,8 @@ It must also be reproducible from a clean clone.
 
 - NumPy is the only runtime dependency. scikit-learn and SciPy are development
   dependencies, used in tests as trusted references.
-- `uv` with a committed lock file manages the environment.
+- Each project has its own conda environment, which provides Python. `uv` installs the
+  packages into it from a committed lock file. CI uses `uv` alone, with the same lock file.
 - `ruff`, strict `mypy` and `pytest` run locally and in CI.
 - MkDocs with MathJax renders the derivations.
 - One subpackage per algorithm family, under `src/mlscratch`.
