@@ -1,0 +1,18 @@
+# Derivations
+
+Pages are added with each milestone.
+
+| Milestone | Topics |
+|---|---|
+| M2 | Linear regression, ridge, lasso |
+| M3 | Logistic and softmax regression, optimisers |
+| M4 | PCA, k-means, Gaussian mixture models |
+| M5 | Multilayer perceptron, backpropagation, gradient checking |
+
+Notation: \(X \in \mathbb{R}^{n \times d}\) is the data matrix with \(n\) samples and
+\(d\) features, \(y \in \mathbb{R}^n\) is the target and \(w \in \mathbb{R}^d\) holds the
+weights. For example, the least-squares objective is
+
+\[
+J(w) = \frac{1}{2n} \lVert Xw - y \rVert_2^2 .
+\]
