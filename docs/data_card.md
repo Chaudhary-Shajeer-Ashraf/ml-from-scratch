@@ -1,0 +1,29 @@
+# Data card: California Housing
+
+- **Used in:** `notebooks/01_linear_models_california_housing.ipynb`
+- **Source:** StatLib, loaded with `sklearn.datasets.fetch_california_housing`
+- **Reference:** R. K. Pace and R. Barry, "Sparse Spatial Autoregressions", *Statistics and
+  Probability Letters*, 33 (1997), 291–297
+
+## Content
+
+20,640 rows, one per census block group from the 1990 US census, with 8 numeric features
+and no missing values. The target is the median house value in units of $100,000. Rows
+describe areas, not individual people.
+
+## Known problems
+
+- About 4.8% of the target values sit at the upper cap of 5.0, so higher prices are
+  unknown.
+- Averages per household can be extreme, for example 141.9 rooms, in areas with few
+  households and many empty houses.
+- Latitude and longitude are strongly correlated (-0.92).
+- Prices are from 1990 and say nothing about current values.
+
+## Use in this project
+
+- Random split with seed 42: 12,384 training, 4,128 validation and 4,128 test rows.
+- Features are standardised with training statistics. No rows are removed.
+- Nearby areas can fall in different splits, so the test error may be lower than the error
+  for a new region.
+- The dataset is for comparing algorithms. It should not be used to value property.

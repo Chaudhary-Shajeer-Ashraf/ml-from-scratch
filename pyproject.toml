@@ -29,6 +29,7 @@ convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D103"]
+"notebooks/**" = ["ANN", "D"]
 
 [tool.mypy]
 strict = true
@@ -41,6 +42,8 @@ addopts = "--strict-markers --cov=mlscratch --cov-branch --cov-report=term-missi
 [dependency-groups]
 dev = [
     "hypothesis>=6.179.0",
+    "jupyterlab>=4.7.0",
+    "matplotlib>=3.11.2",
     "mkdocs<2",
     "mypy>=2.5.0",
     "pre-commit>=4.7.0",

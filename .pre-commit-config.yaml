@@ -12,6 +12,8 @@ repos:
     hooks:
       - id: detect-secrets
         exclude: ^uv\.lock$
+        # Charts in notebooks are base64 text, which looks like a secret.
+        args: [--exclude-lines, '"image/png": ']
   # Run from the project environment, so versions match uv.lock and CI.
   - repo: local
     hooks:
