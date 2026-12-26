@@ -139,5 +139,8 @@ that:
 - Each covariance matrix has \(d(d+1)/2\) values, which is 2,080 for the 64 pixels of a
   digit. This needs a lot of data, so the digits are compressed with
   [PCA](pca.md) first.
+- The regularisation has a fixed size. If the variance of the data is not much larger
+  than \(10^{-6}\), it hides the real shape of the groups, so rescale the data or choose a
+  smaller value.
 - Groups that are not bell-shaped are described badly.
 - EM finds a local optimum, and different starts can give different results.

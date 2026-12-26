@@ -25,6 +25,8 @@ class LloydResult(NamedTuple):
 
 def _squared_distances(x: Array, centres: Array) -> Array:
     """Return the squared distance from each row to each centre, shape (n, k)."""
+    # Small integers, such as uint8 pixels, would overflow in the subtraction or square.
+    centres = centres.astype(np.float64)
     return np.stack([np.sum((x - centre) ** 2, axis=1) for centre in centres], axis=1)
 
 
@@ -47,13 +49,15 @@ def lloyd(x: Array, start: Array, max_iter: int) -> LloydResult:
 
     Args:
         x: Points of shape (n, d).
-        start: Starting centres of shape (k, d).
+        start: Starting centres of shape (k, d), with k at most n.
         max_iter: Maximum number of times the centres move.
 
     Returns:
         The centres, the cluster of each point, the inertia after each assignment, and
         whether the assignments stopped changing.
     """
+    if len(start) > len(x):
+        raise ValueError(f"got {len(start)} centres for only {len(x)} points")
     centres = start
     distances = _squared_distances(x, centres)
     labels = distances.argmin(axis=1)

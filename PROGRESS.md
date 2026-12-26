@@ -4,6 +4,7 @@ Newest entries go at the top.
 
 | Date | Milestone / step | What changed | Verified | Next step |
 |---|---|---|---|---|
+| 2026-12-27 | M4 / code review | K-means no longer overflows on `uint8` data; clearer errors for too many centres and failed mixture fits; regularisation limit documented | 238 tests pass, 100% coverage; lint, types and docs build pass | M5: neural network |
 | 2026-12-27 | M4 / Gaussian mixture model | EM with full covariances, derivation page, demo over 10 seeds, README results | 226 tests pass, 100% coverage; lint, types and docs build pass | M5: neural network |
 | 2026-12-27 | M4 / k-means | K-means with Lloyd's algorithm, k-means++ and restarts, derivation page and demo | 204 tests pass, 100% coverage; lint, types and docs build pass | Gaussian mixture model |
 | 2026-12-27 | M4 / PCA | PCA by eigendecomposition and SVD, derivation page, Iris and Digits demo, Iris data card | 182 tests pass, 100% coverage; lint, types and docs build pass | K-means |

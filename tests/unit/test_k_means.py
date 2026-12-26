@@ -176,6 +176,11 @@ def test_rejects_more_clusters_than_distinct_points() -> None:
         KMeans(n_clusters=3).fit(np.array([[1.0], [1.0], [2.0]]))
 
 
+def test_lloyd_rejects_more_centres_than_points() -> None:
+    with pytest.raises(ValueError, match="centres"):
+        lloyd(LINE[:2], start=100.0 + LINE, max_iter=10)
+
+
 def test_rejects_missing_values() -> None:
     with pytest.raises(ValueError, match="NaN"):
         KMeans(n_clusters=1).fit(np.array([[1.0], [np.nan]]))

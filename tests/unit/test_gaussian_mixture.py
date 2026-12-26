@@ -166,6 +166,15 @@ def test_regularisation_stops_a_component_from_collapsing() -> None:
     assert np.min(np.linalg.eigvalsh(model.covariances_)) == pytest.approx(1e-3)
 
 
+def test_a_failed_fit_leaves_the_model_unfitted() -> None:
+    x = make_data()
+    model = GaussianMixture(n_components=2, regularisation=0.0).fit(x)
+    with pytest.raises(ValueError, match="regularisation"):
+        model.fit(np.column_stack([x, np.ones(len(x))]))
+    with pytest.raises(RuntimeError, match="fit"):
+        model.predict(x)
+
+
 def test_warns_when_not_converged() -> None:
     with pytest.warns(RuntimeWarning, match="did not converge"):
         GaussianMixture(n_components=2, max_iter=1).fit(make_data())

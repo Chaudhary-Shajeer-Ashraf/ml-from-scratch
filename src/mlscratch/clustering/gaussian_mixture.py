@@ -112,6 +112,7 @@ class GaussianMixture:
         try:
             self._run_em(x)
         except np.linalg.LinAlgError as error:
+            del self.weights_  # Marks the model as not fitted.
             raise ValueError(
                 "a covariance matrix is singular; use a larger regularisation"
             ) from error
