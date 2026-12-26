@@ -4,6 +4,7 @@ Newest entries go at the top.
 
 | Date | Milestone / step | What changed | Verified | Next step |
 |---|---|---|---|---|
+| 2026-12-27 | M4 / k-means | K-means with Lloyd's algorithm, k-means++ and restarts, derivation page and demo | 204 tests pass, 100% coverage; lint, types and docs build pass | Gaussian mixture model |
 | 2026-12-27 | M4 / PCA | PCA by eigendecomposition and SVD, derivation page, Iris and Digits demo, Iris data card | 182 tests pass, 100% coverage; lint, types and docs build pass | K-means |
 | 2026-12-27 | M2 and M3 / code review | Models reject empty, NaN and infinite training data; clearer errors for constant features and invalid schedules; tests added for three gaps found by mutation testing | 133 tests pass, 100% coverage; lint, types and docs build pass | M4: PCA |
 | 2026-12-26 | M3 / optimisers | SGD, momentum, RMSProp, Adam, schedules, mini-batches, derivation page and comparison notebook | 103 tests pass, 100% coverage; lint, types and docs build pass | M4: PCA and clustering |

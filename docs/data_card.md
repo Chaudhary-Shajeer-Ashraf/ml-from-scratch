@@ -44,7 +44,8 @@ describe areas, not individual people.
 ## Optical Recognition of Handwritten Digits
 
 - **Used in:** `scripts/demo_softmax_regression.py`, `scripts/demo_pca.py`,
-  `notebooks/02_optimisers.ipynb`, and the softmax regression and PCA tests
+  `scripts/demo_k_means.py`, `notebooks/02_optimisers.ipynb`, and the softmax
+  regression, PCA and k-means tests
 - **Source:** bundled with scikit-learn, `sklearn.datasets.load_digits`
 - **Content:** 1,797 images of 8×8 pixels with values from 0 to 16, no missing values, and
   174 to 183 images per digit.
@@ -54,7 +55,8 @@ describe areas, not individual people.
 
 ## Iris
 
-- **Used in:** `scripts/demo_pca.py` and the PCA tests
+- **Used in:** `scripts/demo_pca.py`, `scripts/demo_k_means.py`, and the PCA and k-means
+  tests
 - **Source:** bundled with scikit-learn, `sklearn.datasets.load_iris`
 - **Content:** 150 flowers, 50 from each of three species, with 4 measurements in
   centimetres and no missing values.
