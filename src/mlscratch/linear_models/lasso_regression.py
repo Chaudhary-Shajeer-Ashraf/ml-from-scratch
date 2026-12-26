@@ -7,7 +7,8 @@ import warnings
 
 import numpy as np
 
-from mlscratch.linear_models._base import Array, LinearModel
+from mlscratch._validation import Array
+from mlscratch.linear_models._base import LinearModel
 
 
 def soft_threshold(value: float, threshold: float) -> float:

@@ -5,7 +5,8 @@ The derivation is in ``docs/derivations/ridge-regression.md``.
 
 import numpy as np
 
-from mlscratch.linear_models._base import Array, LinearModel
+from mlscratch._validation import Array
+from mlscratch.linear_models._base import LinearModel
 
 
 class RidgeRegression(LinearModel):

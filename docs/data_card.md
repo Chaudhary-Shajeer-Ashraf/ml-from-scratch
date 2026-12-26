@@ -1,17 +1,19 @@
-# Data card: California Housing
+# Data cards
+
+## California Housing
 
 - **Used in:** `notebooks/01_linear_models_california_housing.ipynb`
 - **Source:** StatLib, loaded with `sklearn.datasets.fetch_california_housing`
 - **Reference:** R. K. Pace and R. Barry, "Sparse Spatial Autoregressions", *Statistics and
   Probability Letters*, 33 (1997), 291–297
 
-## Content
+### Content
 
 20,640 rows, one per census block group from the 1990 US census, with 8 numeric features
 and no missing values. The target is the median house value in units of $100,000. Rows
 describe areas, not individual people.
 
-## Known problems
+### Known problems
 
 - About 4.8% of the target values sit at the upper cap of 5.0, so higher prices are
   unknown.
@@ -20,10 +22,21 @@ describe areas, not individual people.
 - Latitude and longitude are strongly correlated (-0.92).
 - Prices are from 1990 and say nothing about current values.
 
-## Use in this project
+### Use in this project
 
 - Random split with seed 42: 12,384 training, 4,128 validation and 4,128 test rows.
 - Features are standardised with training statistics. No rows are removed.
 - Nearby areas can fall in different splits, so the test error may be lower than the error
   for a new region.
 - The dataset is for comparing algorithms. It should not be used to value property.
+
+## Breast Cancer Wisconsin (Diagnostic)
+
+- **Used in:** `scripts/demo_logistic_regression.py` and the logistic regression tests
+- **Source:** bundled with scikit-learn, `sklearn.datasets.load_breast_cancer`
+- **Content:** 569 tumours with 30 numeric features measured from cell images, and no
+  missing values. 212 are malignant and 357 are benign.
+- **Known problems:** the dataset is small, comes from one hospital, and many features are
+  strongly correlated.
+- **Use in this project:** comparing algorithms only. The model must not be used for
+  medical decisions.
