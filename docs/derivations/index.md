@@ -4,7 +4,7 @@ Pages are added with each milestone.
 
 | Milestone | Topics |
 |---|---|
-| M2 | Linear regression, ridge, lasso |
+| M2 | [Linear regression](linear-regression.md), ridge, lasso |
 | M3 | Logistic and softmax regression, optimisers |
 | M4 | PCA, k-means, Gaussian mixture models |
 | M5 | Multilayer perceptron, backpropagation, gradient checking |

@@ -10,6 +10,8 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 nav:
   - Home: index.md
-  - Derivations: derivations/index.md
+  - Derivations:
+      - Overview: derivations/index.md
+      - Linear regression: derivations/linear-regression.md
   - Decisions:
       - "0001: Tooling and structure": adr/0001-tooling-and-structure.md
