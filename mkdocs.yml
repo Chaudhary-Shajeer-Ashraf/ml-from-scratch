@@ -14,5 +14,6 @@ nav:
       - Overview: derivations/index.md
       - Linear regression: derivations/linear-regression.md
       - Ridge regression: derivations/ridge-regression.md
+      - Lasso regression: derivations/lasso-regression.md
   - Decisions:
       - "0001: Tooling and structure": adr/0001-tooling-and-structure.md
