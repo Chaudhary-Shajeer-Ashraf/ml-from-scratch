@@ -72,7 +72,10 @@ class LinearRegression(LinearModel):
     def _run_gradient_descent(self, x: Array, y: Array) -> Array:
         step = self.learning_rate
         if step is None:
-            step = 1.0 / float(np.linalg.eigvalsh(x.T @ x / len(y))[-1])
+            largest_eigenvalue = float(np.linalg.eigvalsh(x.T @ x / len(y))[-1])
+            if largest_eigenvalue == 0.0:
+                raise ValueError("every feature is constant, so nothing can be learned")
+            step = 1.0 / largest_eigenvalue
 
         w = np.zeros(x.shape[1])
         for _ in range(self.max_iter):

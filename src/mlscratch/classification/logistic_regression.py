@@ -7,7 +7,7 @@ from typing import Self
 
 import numpy as np
 
-from mlscratch._validation import Array, check_shapes
+from mlscratch._validation import Array, check_training_data
 from mlscratch.classification._gradient_descent import minimise
 
 
@@ -69,7 +69,7 @@ class LogisticRegression:
 
     def fit(self, x: Array, y: Array) -> Self:
         """Learn from features of shape (n, d) and labels 0 and 1 of shape (n,)."""
-        check_shapes(x, y)
+        check_training_data(x, y)
         if not np.array_equal(np.unique(y), [0, 1]):
             raise ValueError("labels must be 0 and 1, and both must be present")
 

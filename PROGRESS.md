@@ -4,6 +4,7 @@ Newest entries go at the top.
 
 | Date | Milestone / step | What changed | Verified | Next step |
 |---|---|---|---|---|
+| 2026-12-27 | M2 and M3 / code review | Models reject empty, NaN and infinite training data; clearer errors for constant features and invalid schedules; tests added for three gaps found by mutation testing | 133 tests pass, 100% coverage; lint, types and docs build pass | M4: PCA |
 | 2026-12-26 | M3 / optimisers | SGD, momentum, RMSProp, Adam, schedules, mini-batches, derivation page and comparison notebook | 103 tests pass, 100% coverage; lint, types and docs build pass | M4: PCA and clustering |
 | 2026-12-26 | M3 / softmax regression | Softmax regression, shared training loop, derivation page and Digits demo | 83 tests pass, 100% coverage; lint, types and docs build pass | Optimisers |
 | 2026-12-26 | M3 / logistic regression | Logistic regression with L2 penalty, derivation page and Breast Cancer demo | 64 tests pass, 100% coverage; lint, types and docs build pass | Softmax regression |

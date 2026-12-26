@@ -93,6 +93,11 @@ def test_gradient_descent_reports_divergence() -> None:
         LinearRegression(method="gd", learning_rate=100.0).fit(x, y)
 
 
+def test_gradient_descent_rejects_constant_features() -> None:
+    with pytest.raises(ValueError, match="constant"):
+        LinearRegression(method="gd").fit(np.ones((3, 2)), np.arange(3.0))
+
+
 def test_normal_equation_rejects_dependent_features() -> None:
     x, y = make_data()
     x = np.column_stack([x, 2.0 * x[:, 0]])

@@ -1,7 +1,7 @@
 # ML from Scratch
 
 Core machine learning algorithms implemented in NumPy, with mathematical derivations and
-tests against scikit-learn and SciPy.
+tests against scikit-learn.
 
 **Status:** in progress. The linear models match scikit-learn within 1e-6 in the tests,
 and logistic and softmax regression within 1e-5.

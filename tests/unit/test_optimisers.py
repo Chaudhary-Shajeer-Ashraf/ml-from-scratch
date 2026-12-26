@@ -58,6 +58,14 @@ def test_rmsprop_first_step() -> None:
     np.testing.assert_allclose(moved, 0.01 * np.sign(GRADIENT) / np.sqrt(0.1))
 
 
+def test_rmsprop_remembers_earlier_gradients() -> None:
+    optimiser = RMSProp(0.01, beta=0.9)
+    first = optimiser.step(START, GRADIENT)
+    second = optimiser.step(first, 2 * GRADIENT)
+    # The average of g^2 is now 0.9 * 0.1 * g^2 + 0.1 * (2g)^2 = 0.49 * g^2.
+    np.testing.assert_allclose(first - second, 0.01 * 2 * np.sign(GRADIENT) / 0.7)
+
+
 @given(scale=st.floats(1e-3, 1e3))
 def test_adam_first_step_does_not_depend_on_gradient_size(scale: float) -> None:
     moved = START - Adam(0.01).step(START, scale * GRADIENT)
@@ -155,6 +163,13 @@ def test_minibatches_use_every_row_once(n: int, batch_size: int) -> None:
     np.testing.assert_array_equal(np.sort(np.concatenate(batches)), np.arange(n))
 
 
+def test_minibatches_are_shuffled_differently_in_each_pass() -> None:
+    rng = np.random.default_rng(0)
+    first, second = (np.concatenate(list(minibatches(100, 10, rng))) for _ in "12")
+    assert not np.array_equal(first, np.arange(100))
+    assert not np.array_equal(first, second)
+
+
 def test_minibatch_gradients_average_to_the_full_gradient() -> None:
     rng = np.random.default_rng(0)
     x, y, w = rng.normal(size=(100, 3)), rng.normal(size=100), rng.normal(size=3)
@@ -177,3 +192,16 @@ def test_rejects_invalid_settings() -> None:
         Adam(0.1, beta2=1.0)
     with pytest.raises(ValueError, match="batch_size"):
         next(minibatches(10, 0, np.random.default_rng(0)))
+
+
+def test_schedules_reject_invalid_settings() -> None:
+    with pytest.raises(ValueError, match="initial"):
+        step_decay(0.0, factor=0.5, every=10)
+    with pytest.raises(ValueError, match="factor"):
+        step_decay(1.0, factor=1.5, every=10)
+    with pytest.raises(ValueError, match="every"):
+        step_decay(1.0, factor=0.5, every=0)
+    with pytest.raises(ValueError, match="initial"):
+        cosine_decay(-1.0, total_steps=10)
+    with pytest.raises(ValueError, match="total_steps"):
+        cosine_decay(1.0, total_steps=0)

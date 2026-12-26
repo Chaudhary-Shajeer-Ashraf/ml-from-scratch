@@ -7,7 +7,7 @@ from typing import Self
 
 import numpy as np
 
-from mlscratch._validation import Array, check_shapes
+from mlscratch._validation import Array, check_training_data
 from mlscratch.classification._gradient_descent import minimise
 
 
@@ -79,7 +79,7 @@ class SoftmaxRegression:
 
     def fit(self, x: Array, y: Array) -> Self:
         """Learn from features of shape (n, d) and class labels of shape (n,)."""
-        check_shapes(x, y)
+        check_training_data(x, y)
         self.classes_, class_index = np.unique(y, return_inverse=True)
         if len(self.classes_) < 2:
             raise ValueError("labels must contain at least two classes")

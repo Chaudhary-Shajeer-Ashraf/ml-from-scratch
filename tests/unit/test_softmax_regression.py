@@ -121,6 +121,15 @@ def test_objective_never_increases(seed: int) -> None:
     assert np.all(np.diff(objective) <= 1e-12)
 
 
+def test_recorded_objective_includes_the_penalty() -> None:
+    x, y = make_data()
+    model = SoftmaxRegression(alpha=0.1).fit(x, y)
+    scores = x @ model.coef_.T + model.intercept_
+    loss = cross_entropy(scores, np.eye(3)[y.astype(int)])
+    penalty = 0.1 / 2 * np.sum(model.coef_**2)
+    assert model.loss_history_[-1] == pytest.approx(loss + penalty)
+
+
 def test_predicts_the_original_labels() -> None:
     x = np.array([[-5.0], [0.0], [5.0]])
     y = np.array([10.0, 20.0, 40.0])
