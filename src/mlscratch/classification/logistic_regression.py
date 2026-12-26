@@ -3,12 +3,12 @@
 The derivation is in ``docs/derivations/logistic-regression.md``.
 """
 
-import warnings
 from typing import Self
 
 import numpy as np
 
 from mlscratch._validation import Array, check_shapes
+from mlscratch.classification._gradient_descent import minimise
 
 
 def sigmoid(z: Array) -> Array:
@@ -73,31 +73,25 @@ class LogisticRegression:
         if not np.array_equal(np.unique(y), [0, 1]):
             raise ValueError("labels must be 0 and 1, and both must be present")
 
-        design = np.column_stack([x, np.ones(len(y))])
+        # Centring speeds up training. The intercept absorbs the shift.
+        x_mean = x.mean(axis=0)
+        design = np.column_stack([x - x_mean, np.ones(len(y))])
         # The intercept is the last weight and has no penalty.
         penalty = np.full(design.shape[1], self.alpha)
         penalty[-1] = 0.0
         # The curvature is at most L, so a step of 1 / L never increases the objective.
         largest_eigenvalue = float(np.linalg.eigvalsh(design.T @ design / len(y))[-1])
-        step = 1.0 / (largest_eigenvalue / 4 + self.alpha)
 
-        w = np.zeros(design.shape[1])
-        self.loss_history_ = []
-        for _ in range(self.max_iter):
-            objective = log_loss(design @ w, y) + float(penalty @ w**2) / 2
-            self.loss_history_.append(objective)
-            gradient = log_loss_gradient(design, y, w) + penalty * w
-            if np.linalg.norm(gradient) < self.tol:
-                break
-            w = w - step * gradient
-        else:
-            warnings.warn(
-                f"gradient descent did not converge in {self.max_iter} steps",
-                RuntimeWarning,
-                stacklevel=2,
-            )
+        w, self.loss_history_ = minimise(
+            objective=lambda w: log_loss(design @ w, y) + float(penalty @ w**2) / 2,
+            gradient=lambda w: log_loss_gradient(design, y, w) + penalty * w,
+            start=np.zeros(design.shape[1]),
+            step=1.0 / (largest_eigenvalue / 4 + self.alpha),
+            max_iter=self.max_iter,
+            tol=self.tol,
+        )
         self.coef_ = w[:-1]
-        self.intercept_ = float(w[-1])
+        self.intercept_ = float(w[-1] - x_mean @ self.coef_)
         return self
 
     def predict_proba(self, x: Array) -> Array:

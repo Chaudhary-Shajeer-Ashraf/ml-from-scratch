@@ -4,6 +4,7 @@ Newest entries go at the top.
 
 | Date | Milestone / step | What changed | Verified | Next step |
 |---|---|---|---|---|
+| 2026-12-26 | M3 / softmax regression | Softmax regression, shared training loop, derivation page and Digits demo | 83 tests pass, 100% coverage; lint, types and docs build pass | Optimisers |
 | 2026-12-26 | M3 / logistic regression | Logistic regression with L2 penalty, derivation page and Breast Cancer demo | 64 tests pass, 100% coverage; lint, types and docs build pass | Softmax regression |
 | 2026-12-26 | M2 / report | California Housing notebook report, data card, README results | 48 tests, lint, types and docs build pass; notebook runs from start to end | M3: classification and optimisers |
 | 2026-12-26 | M2 / lasso regression | Coordinate descent lasso, derivation page and demo script | 48 tests pass, 100% coverage; lint, types and docs build pass | California Housing report |

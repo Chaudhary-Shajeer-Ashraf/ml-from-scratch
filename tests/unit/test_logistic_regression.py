@@ -132,3 +132,11 @@ def test_rejects_negative_alpha() -> None:
 def test_predict_requires_fit() -> None:
     with pytest.raises(RuntimeError, match="fit"):
         LogisticRegression().predict(np.ones((1, 1)))
+
+
+def test_shifting_the_features_does_not_slow_training() -> None:
+    x, y = make_data()
+    base = LogisticRegression(alpha=0.1).fit(x, y)
+    shifted = LogisticRegression(alpha=0.1).fit(x + 100.0, y)
+    assert len(shifted.loss_history_) <= len(base.loss_history_) + 1
+    np.testing.assert_allclose(shifted.coef_, base.coef_, atol=1e-6)

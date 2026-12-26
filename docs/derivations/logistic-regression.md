@@ -61,6 +61,10 @@ Also, \(p(1 - p) \le \frac{1}{4}\). The curvature is therefore at most
 \(L = \frac{1}{4} \lambda_{\max}(X^T X / n) + \alpha\), including the penalty below. The
 code uses the step \(1 / L\), which guarantees that the objective never increases.
 
+The code first subtracts the mean of each feature. The intercept absorbs this shift, so the
+solution is the same, but \(\lambda_{\max}\) is smaller when the means are far from zero.
+That allows larger steps and faster training.
+
 ## Why a penalty is needed
 
 If a line separates the two classes perfectly, multiplying \(w\) by a larger number always

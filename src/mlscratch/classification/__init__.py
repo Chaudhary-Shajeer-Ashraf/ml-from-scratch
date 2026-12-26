@@ -6,5 +6,20 @@ from mlscratch.classification.logistic_regression import (
     log_loss_gradient,
     sigmoid,
 )
+from mlscratch.classification.softmax_regression import (
+    SoftmaxRegression,
+    cross_entropy,
+    cross_entropy_gradient,
+    softmax,
+)
 
-__all__ = ["LogisticRegression", "log_loss", "log_loss_gradient", "sigmoid"]
+__all__ = [
+    "LogisticRegression",
+    "SoftmaxRegression",
+    "cross_entropy",
+    "cross_entropy_gradient",
+    "log_loss",
+    "log_loss_gradient",
+    "sigmoid",
+    "softmax",
+]

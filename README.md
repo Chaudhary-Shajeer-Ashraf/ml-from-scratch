@@ -4,7 +4,7 @@ Core machine learning algorithms implemented in NumPy, with mathematical derivat
 tests against scikit-learn and SciPy.
 
 **Status:** in progress. The linear models match scikit-learn within 1e-6 in the tests,
-and logistic regression within 1e-5.
+and logistic and softmax regression within 1e-5.
 
 ## Plan
 
@@ -12,7 +12,7 @@ and logistic regression within 1e-5.
 |---|---|---|
 | M1 | Package scaffold, CI, docs skeleton | Done |
 | M2 | Linear, ridge and lasso regression | Done |
-| M3 | Logistic and softmax regression, optimisers | In progress: logistic done |
+| M3 | Logistic and softmax regression, optimisers | In progress: models done, optimisers next |
 | M4 | PCA, k-means, Gaussian mixture models | Planned |
 | M5 | Multilayer perceptron with backpropagation, gradient checks | Planned |
 | M6 | Documentation and results | Planned |
