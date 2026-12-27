@@ -1,4 +1,4 @@
-"""Linear, ridge and lasso regression (milestone M2)."""
+"""Linear, ridge and lasso regression."""
 
 from mlscratch.linear_models.lasso_regression import LassoRegression, soft_threshold
 from mlscratch.linear_models.linear_regression import (

@@ -1,4 +1,4 @@
-"""Optimisers, learning-rate schedules and mini-batches (milestone M3)."""
+"""Optimisers, learning-rate schedules and mini-batches."""
 
 from mlscratch.optimisation.batches import minibatches
 from mlscratch.optimisation.optimisers import (

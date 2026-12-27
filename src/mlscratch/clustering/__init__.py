@@ -1,4 +1,4 @@
-"""K-means and Gaussian mixture models (milestone M4)."""
+"""K-means and Gaussian mixture models."""
 
 from mlscratch.clustering.gaussian_mixture import (
     GaussianMixture,

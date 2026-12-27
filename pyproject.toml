@@ -3,12 +3,23 @@ name = "mlscratch"
 version = "0.1.0"
 description = "Core machine learning algorithms from scratch in NumPy, with derivations and tests"
 readme = "README.md"
+authors = [{ name = "Shajeer Ashraf" }]
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=2.4.6",
 ]
+keywords = ["machine-learning", "numpy", "from-scratch", "education"]
+classifiers = [
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/Chaudhary-Shajeer-Ashraf/ml-from-scratch"
 
 [build-system]
 requires = ["hatchling"]

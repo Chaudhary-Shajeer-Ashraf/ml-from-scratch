@@ -2,20 +2,20 @@
 
 ## Intuition
 
-K-means splits points into \(k\) groups without using any labels. It repeats two steps:
+K-means splits points into $k$ groups without using any labels. It repeats two steps:
 give each point to its nearest centre, then move each centre to the middle of its points.
 When no point changes group, it stops.
 
 ## Objective
 
-For points \(x_1, \dots, x_n\), centres \(\mu_1, \dots, \mu_k\) and a cluster \(c_i\) for
+For points $x_1, \dots, x_n$, centres $\mu_1, \dots, \mu_k$ and a cluster $c_i$ for
 each point, k-means minimises the **inertia**:
 
-\[
+$$
 J(c, \mu) = \sum_{i=1}^{n} \lVert x_i - \mu_{c_i} \rVert_2^2
-\]
+$$
 
-Finding the best solution is NP-hard in general, so we use a method that improves \(J\)
+Finding the best solution is NP-hard in general, so we use a method that improves $J$
 step by step.
 
 ## Lloyd's algorithm
@@ -23,33 +23,33 @@ step by step.
 **Assignment.** With the centres fixed, each point contributes its own term, so the best
 choice is the nearest centre:
 
-\[
+$$
 c_i = \arg\min_j \lVert x_i - \mu_j \rVert_2^2
-\]
+$$
 
-**Update.** With the clusters fixed, set the gradient for each centre to zero. Let \(C_j\)
-be the points of cluster \(j\):
+**Update.** With the clusters fixed, set the gradient for each centre to zero. Let $C_j$
+be the points of cluster $j$:
 
-\[
+$$
 \frac{\partial J}{\partial \mu_j} = -2 \sum_{i \in C_j} (x_i - \mu_j) = 0
 \quad\Longrightarrow\quad
 \mu_j = \frac{1}{|C_j|} \sum_{i \in C_j} x_i
-\]
+$$
 
 So the best centre is the mean, which gives the method its name.
 
 ## Why it always stops
 
-Neither step can increase \(J\). There are finitely many ways to split \(n\) points into
-\(k\) groups, and the algorithm only moves on when \(J\) falls or stays the same, so with
+Neither step can increase $J$. There are finitely many ways to split $n$ points into
+$k$ groups, and the algorithm only moves on when $J$ falls or stays the same, so with
 consistent handling of ties it ends. The result is a **local** minimum. Another start may
 give a better one, so the code runs several times and keeps the lowest inertia.
 
 ## Empty clusters
 
 A centre can end up with no points, and then it has no mean. The code moves it to the point
-that is farthest from its own centre. The empty centre added nothing to \(J\), so moving it
-cannot increase \(J\).
+that is farthest from its own centre. The empty centre added nothing to $J$, so moving it
+cannot increase $J$.
 
 ## K-means++ starting centres
 
@@ -57,13 +57,13 @@ If two starting centres fall in the same group, another group is left without on
 Lloyd's algorithm often cannot repair this. K-means++ spreads the centres out:
 
 1. Pick the first centre at random from the points.
-2. Let \(D(x)\) be the distance from \(x\) to the nearest centre chosen so far. Pick the
-   next centre from the points with probability \(D(x)^2 / \sum_{x'} D(x')^2\).
-3. Repeat step 2 until there are \(k\) centres.
+2. Let $D(x)$ be the distance from $x$ to the nearest centre chosen so far. Pick the
+   next centre from the points with probability $D(x)^2 / \sum_{x'} D(x')^2$.
+3. Repeat step 2 until there are $k$ centres.
 
 Always taking the farthest point would pick outliers. Random choice weighted by distance
 usually avoids them. Arthur and Vassilvitskii proved that the expected inertia is at most
-\(8(\ln k + 2)\) times the best possible value.
+$8(\ln k + 2)$ times the best possible value.
 
 ## Results
 
@@ -94,9 +94,9 @@ both give the same clusters.
 
 ## Choosing the number of clusters
 
-Inertia usually falls as \(k\) grows, and reaches zero when every point is its own cluster,
+Inertia usually falls as $k$ grows, and reaches zero when every point is its own cluster,
 so the lowest value is not a useful rule. On Iris it is 681, 152, 79, 57, 46 and 39 for
-\(k = 1, \dots, 6\). The gain is large up to 2 or 3 and small after that. This "elbow" is a
+$k = 1, \dots, 6$. The gain is large up to 2 or 3 and small after that. This "elbow" is a
 hint, not a proof.
 
 ## Code and tests

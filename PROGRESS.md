@@ -4,6 +4,7 @@ Newest entries go at the top.
 
 | Date | Milestone / step | What changed | Verified | Next step |
 |---|---|---|---|---|
+| 2026-12-27 | M6 / README and GitHub | New README with main result, demo GIF and Responsible AI section; maths converted so it shows on GitHub; results on every derivation page | 281 tests pass, 100% coverage; lint, types and docs build pass; README steps work in a fresh copy | Fixes from the M5 code review |
 | 2026-12-27 | M5 / report and model card | MNIST report with learning curves, error analysis, calibration and robustness; model card; README results | 281 tests pass, 100% coverage; lint, types and docs build pass; notebook runs from start to end | M6: documentation and results |
 | 2026-12-27 | M5 / MNIST training | Mini-batch training loop, MNIST config, training script and results; 98.37% mean test accuracy over 3 seeds | 281 tests pass, 100% coverage; lint, types and docs build pass; results reproduced in a second run | MNIST report and model card |
 | 2026-12-27 | M5 / network and backpropagation | Multilayer perceptron with ReLU or sigmoid, backpropagation, gradient checking, derivation page and demo | 274 tests pass, 100% coverage; lint, types and docs build pass | Training on MNIST |

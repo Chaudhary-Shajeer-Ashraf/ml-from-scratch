@@ -13,61 +13,61 @@ layer by layer, with the chain rule.
 
 ## Forward pass
 
-Let \(A_0 = X\) be the features, with one row per sample. Layer \(l\) has weights \(W_l\)
-and biases \(b_l\):
+Let $A_0 = X$ be the features, with one row per sample. Layer $l$ has weights $W_l$
+and biases $b_l$:
 
-\[
+$$
 Z_l = A_{l-1} W_l + b_l
 \qquad
-A_l = \phi(Z_l) \quad \text{for } l < L
-\]
+A_l = \phi(Z_l) \quad \text{for } l \lt L
+$$
 
-The last scores \(Z_L\) go through softmax, \(P = \text{softmax}(Z_L)\), and the loss is
-the mean cross-entropy with one-hot targets \(T\):
+The last scores $Z_L$ go through softmax, $P = \text{softmax}(Z_L)$, and the loss is
+the mean cross-entropy with one-hot targets $T$:
 
-\[
+$$
 J = -\frac{1}{n} \sum_{i,c} T_{ic} \log P_{ic}
-\]
+$$
 
-The activation \(\phi\) must not be linear. Otherwise the layers would combine into one
+The activation $\phi$ must not be linear. Otherwise the layers would combine into one
 matrix, and the network would be softmax regression again.
 
-| Activation | \(\phi(z)\) | \(\phi'(z)\), written with the output \(a = \phi(z)\) |
+| Activation | $\phi(z)$ | $\phi'(z)$, written with the output $a = \phi(z)$ |
 |---|---|---|
-| ReLU | \(\max(0, z)\) | 1 if \(a > 0\), otherwise 0 |
-| Sigmoid | \(1 / (1 + e^{-z})\) | \(a (1 - a)\) |
+| ReLU | $\max(0, z)$ | 1 if $a \gt 0$, otherwise 0 |
+| Sigmoid | $1 / (1 + e^{-z})$ | $a (1 - a)$ |
 
 ReLU has no derivative at exactly zero. The code uses 0 there.
 
 ## Backward pass
 
-Define \(\Delta_l = \partial J / \partial Z_l\), the effect of each score on the loss.
+Define $\Delta_l = \partial J / \partial Z_l$, the effect of each score on the loss.
 
 **Output layer.** The softmax page shows that
 
-\[
+$$
 \Delta_L = \frac{1}{n} (P - T)
-\]
+$$
 
 **Weights and biases.** One entry of the scores is
-\(Z_{l,ic} = \sum_m A_{l-1,im} W_{l,mc} + b_{l,c}\), so the chain rule gives
+$Z_{l,ic} = \sum_m A_{l-1,im} W_{l,mc} + b_{l,c}$, so the chain rule gives
 
-\[
-\frac{\partial J}{\partial W_{l,mc}} = \sum_i A_{l-1,im} \, \Delta_{l,ic}
+$$
+\frac{\partial J}{\partial W_{l,mc}} = \sum_i A_{l-1,im} \Delta_{l,ic}
 \quad\Longrightarrow\quad
 \frac{\partial J}{\partial W_l} = A_{l-1}^T \Delta_l
 \qquad
 \frac{\partial J}{\partial b_l} = \sum_i \Delta_{l,i}
-\]
+$$
 
-**Previous layer.** \(Z_{l-1}\) affects the loss only through
-\(Z_l = \phi(Z_{l-1}) W_l + b_l\):
+**Previous layer.** $Z_{l-1}$ affects the loss only through
+$Z_l = \phi(Z_{l-1}) W_l + b_l$:
 
-\[
+$$
 \Delta_{l-1} = \left( \Delta_l W_l^T \right) \odot \phi'(Z_{l-1})
-\]
+$$
 
-where \(\odot\) multiplies entry by entry. Repeating this from the last layer to the first
+where $\odot$ multiplies entry by entry. Repeating this from the last layer to the first
 gives every gradient.
 
 ## Why backward and not forward
@@ -78,34 +78,34 @@ are. Changing one weight at a time would need at least one forward pass per weig
 
 ## Gradient checking
 
-To check the code, compare its gradient \(g\) with central differences \(\hat{g}\), which
+To check the code, compare its gradient $g$ with central differences $\hat{g}$, which
 use only the loss:
 
-\[
+$$
 \hat{g}_k = \frac{J(\theta + h e_k) - J(\theta - h e_k)}{2h}
 \qquad
 \text{relative error} = \frac{\lVert g - \hat{g} \rVert}{\lVert g \rVert + \lVert \hat{g} \rVert}
-\]
+$$
 
 Two errors work against each other. The Taylor expansion leaves an error proportional to
-\(h^2\), so \(h\) should be small. But the two losses are then almost equal, and
-subtracting them loses digits, with an error proportional to \(1/h\). The demo shows both:
+$h^2$, so $h$ should be small. But the two losses are then almost equal, and
+subtracting them loses digits, with an error proportional to $1/h$. The demo shows both:
 
-| Step size \(h\) | Relative error, ReLU | Relative error, sigmoid |
+| Step size $h$ | Relative error, ReLU | Relative error, sigmoid |
 |---|---|---|
-| \(10^{-2}\) | 4.3e-03 | 4.3e-06 |
-| \(10^{-3}\) | 1.1e-07 | 4.3e-08 |
-| \(10^{-5}\) | 4.9e-11 | 1.4e-10 |
-| \(10^{-8}\) | 5.0e-08 | 1.2e-07 |
-| \(10^{-12}\) | 5.0e-04 | 1.2e-03 |
+| $10^{-2}$ | 4.3e-03 | 4.3e-06 |
+| $10^{-3}$ | 1.1e-07 | 4.3e-08 |
+| $10^{-5}$ | 4.9e-11 | 1.4e-10 |
+| $10^{-8}$ | 5.0e-08 | 1.2e-07 |
+| $10^{-12}$ | 5.0e-04 | 1.2e-03 |
 
-A step of \(10^{-5}\) works best here. ReLU is much worse at \(10^{-2}\), because large
+A step of $10^{-5}$ works best here. ReLU is much worse at $10^{-2}$, because large
 steps push some units across the corner at zero.
 
 ## Vanishing gradients
 
-Each step back multiplies \(\Delta\) by \(\phi'\). For sigmoid, \(a(1-a)\) is at most
-\(0.25\), so the gradient shrinks in every layer. For ReLU, the slope is exactly 1 for
+Each step back multiplies $\Delta$ by $\phi'$. For sigmoid, $a(1-a)$ is at most
+$0.25$, so the gradient shrinks in every layer. For ReLU, the slope is exactly 1 for
 active units. The demo measures the length of the weight gradients in a network with eight
 hidden layers, before training:
 
@@ -124,9 +124,9 @@ If all weights start equal, all units in a layer get the same gradient and stay 
 forever. Random weights break this symmetry. Their size matters too: if it is wrong, the
 signals grow or shrink in every layer. The code uses variance
 
-- \(2 / n_{\text{in}}\) for ReLU (He initialisation). The factor 2 makes up for the half of
+- $2 / n_{\text{in}}$ for ReLU (He initialisation). The factor 2 makes up for the half of
   the units that ReLU sets to zero.
-- \(2 / (n_{\text{in}} + n_{\text{out}})\) for sigmoid (Glorot initialisation).
+- $2 / (n_{\text{in}} + n_{\text{out}})$ for sigmoid (Glorot initialisation).
 
 ## Result on a non-linear problem
 
@@ -170,7 +170,7 @@ The error analysis is in `notebooks/03_neural_network_mnist.ipynb`, and the
 The code is in `src/mlscratch/neural_networks/`: the network in `mlp.py`, gradient checking
 in `gradient_check.py` and mini-batch training in `training.py`. The tests check that:
 
-- the relative gradient error is below \(10^{-6}\) for networks with zero, one and two
+- the relative gradient error is below $10^{-6}$ for networks with zero, one and two
   hidden layers, and for each layer separately
 - probabilities and gradients match scikit-learn for the same weights
 - without hidden layers, the result equals softmax regression

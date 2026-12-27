@@ -1,0 +1,2 @@
+# Notebooks are reports. Leave them out of the language statistics on GitHub.
+*.ipynb linguist-documentation

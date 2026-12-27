@@ -1,4 +1,4 @@
-"""Logistic and softmax regression (milestone M3)."""
+"""Logistic and softmax regression."""
 
 from mlscratch.classification.logistic_regression import (
     LogisticRegression,
