@@ -4,7 +4,7 @@ from collections.abc import Callable
 
 import numpy as np
 
-from mlscratch._validation import Array
+from mlscratch._validation import Array, check_features
 from mlscratch.neural_networks.mlp import MLP
 from mlscratch.optimisation import Optimiser, minibatches
 
@@ -39,6 +39,9 @@ def train(
         raise ValueError(f"epochs must be at least 1, got {epochs}")
     if len(x) != len(targets):
         raise ValueError(f"x has {len(x)} rows, but targets has {len(targets)}")
+    check_features(x)
+    if not np.isfinite(targets).all():
+        raise ValueError("targets contain NaN or infinite values")
     history = []
     for _ in range(epochs):
         total = 0.0

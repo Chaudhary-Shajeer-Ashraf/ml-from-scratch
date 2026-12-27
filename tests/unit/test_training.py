@@ -98,3 +98,22 @@ def test_rejects_invalid_input() -> None:
         train(MLP([4, 3]), x, targets, SGD(0.1), epochs=0, batch_size=16, rng=rng)
     with pytest.raises(ValueError, match="rows"):
         train(MLP([4, 3]), x[:40], targets, SGD(0.1), epochs=1, batch_size=16, rng=rng)
+
+
+@pytest.mark.parametrize("bad_value", [np.nan, np.inf])
+@pytest.mark.parametrize("place", ["x", "targets"])
+def test_rejects_values_that_are_not_finite(bad_value: float, place: str) -> None:
+    x, targets = make_data()
+    (x if place == "x" else targets)[0, 0] = bad_value
+    network, rng = MLP([4, 3]), np.random.default_rng(0)
+    before = network.parameters
+    with pytest.raises(ValueError, match="NaN or infinite"):
+        train(network, x, targets, SGD(0.1), epochs=1, batch_size=16, rng=rng)
+    np.testing.assert_array_equal(network.parameters, before)
+
+
+def test_rejects_empty_data() -> None:
+    x, targets = make_data()
+    rng = np.random.default_rng(0)
+    with pytest.raises(ValueError, match="empty"):
+        train(MLP([4, 3]), x[:0], targets[:0], SGD(0.1), 1, batch_size=16, rng=rng)

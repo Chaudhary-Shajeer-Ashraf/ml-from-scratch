@@ -46,6 +46,12 @@ def test_relative_error() -> None:
     assert relative_error(np.array([1.0]), np.array([-1.0])) == 1.0
 
 
+def test_relative_error_rejects_different_shapes() -> None:
+    # NumPy would broadcast these two and report a perfect match.
+    with pytest.raises(ValueError, match="shape"):
+        relative_error(np.ones((3, 1)), np.ones(3))
+
+
 def test_forward_matches_hand_calculation() -> None:
     network = MLP([2, 2, 2], activation="relu")
     network.weights[0][:] = [[1.0, -1.0], [2.0, 1.0]]

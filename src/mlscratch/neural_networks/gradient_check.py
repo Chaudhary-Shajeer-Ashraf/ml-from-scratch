@@ -25,6 +25,8 @@ def numerical_gradient(
 
 def relative_error(first: Array, second: Array) -> float:
     """Return ``||a - b|| / (||a|| + ||b||)``: 0 for equal and 1 for opposite arrays."""
+    if first.shape != second.shape:
+        raise ValueError(f"shapes must be equal, got {first.shape} and {second.shape}")
     total = float(np.linalg.norm(first) + np.linalg.norm(second))
     if total == 0.0:
         return 0.0
