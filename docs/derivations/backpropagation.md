@@ -162,6 +162,9 @@ with three new seeds, and only then measured on the 10,000 test images. The netw
 - The final training loss is about 0.001, so the network fits the training images almost
   perfectly. More data or regularisation would probably help more than more training.
 
+The error analysis is in `notebooks/03_neural_network_mnist.ipynb`, and the
+[model card](../model_card.md) lists the limitations.
+
 ## Code and tests
 
 The code is in `src/mlscratch/neural_networks/`: the network in `mlp.py`, gradient checking

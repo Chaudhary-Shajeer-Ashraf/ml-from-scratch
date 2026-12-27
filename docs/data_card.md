@@ -66,7 +66,7 @@ describe areas, not individual people.
 
 ## MNIST
 
-- **Used in:** `scripts/train_mnist.py`
+- **Used in:** `scripts/train_mnist.py` and `notebooks/03_neural_network_mnist.ipynb`
 - **Source:** OpenML dataset 554, loaded with `sklearn.datasets.fetch_openml`. The script
   checks the content against the SHA-256 checksum in `configs/mnist.toml`.
 - **Reference:** Y. LeCun, L. Bottou, Y. Bengio and P. Haffner, "Gradient-Based Learning
@@ -83,8 +83,8 @@ other details about the writers.
 
 - The digits are centred, scaled and cleaned, so accuracy on photos or scanned forms would
   be lower.
-- The writers are from one country. Other ways of writing digits, such as a 7 with a
-  crossbar, may be rare.
+- The writers are from one country. Other ways of writing digits may be rare. For example,
+  several of the worst mistakes of the network are sevens with a crossbar.
 - The test set has been used in research since 1998, so published results are partly tuned
   to it.
 

@@ -14,7 +14,7 @@ and logistic and softmax regression within 1e-5.
 | M2 | Linear, ridge and lasso regression | Done |
 | M3 | Logistic and softmax regression, optimisers | Done |
 | M4 | PCA, k-means, Gaussian mixture models | Done |
-| M5 | Multilayer perceptron with backpropagation, gradient checks | In progress |
+| M5 | Multilayer perceptron with backpropagation, gradient checks | Done |
 | M6 | Documentation and results | Planned |
 
 ## Results
@@ -100,6 +100,12 @@ run is in [mnist.json](results/mnist.json). The gradients match numerical gradie
 relative error below 1e-6. The maths is on the
 [backpropagation page](docs/derivations/backpropagation.md).
 
+![The 12 most confident mistakes](docs/images/mnist_mistakes.png)
+
+The [report](notebooks/03_neural_network_mnist.ipynb) shows two important limits: the
+network is overconfident, and accuracy falls to 85.6% when the digits move by 2 pixels.
+Intended use, limitations and risks are in the [model card](docs/model_card.md).
+
 Training one final network took about 100 seconds on one core of a laptop CPU (Intel
 i5-10210U), with four processes running in parallel. The complete experiment took about 4
 minutes.
@@ -115,8 +121,8 @@ conda activate ml-from-scratch
 make setup
 make lint test
 make docs-serve
-make report  # re-run the notebook reports
 make train   # train the network on MNIST
+make report  # re-run the notebook reports (needs make train first)
 ```
 
 ## License

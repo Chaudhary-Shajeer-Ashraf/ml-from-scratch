@@ -29,7 +29,7 @@ docs:  ## Build the docs site, failing on warnings
 docs-serve:  ## Preview the docs at http://127.0.0.1:8000
 	uv run mkdocs serve
 
-report:  ## Re-run the notebook reports (downloads the data on first use)
+report:  ## Re-run the notebook reports (run "make train" once before)
 	uv run jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 
 train:  ## Train the network on MNIST (downloads 15 MB on first use, takes minutes)
