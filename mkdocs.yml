@@ -21,6 +21,7 @@ nav:
       - Principal component analysis: derivations/pca.md
       - K-means clustering: derivations/k-means.md
       - Gaussian mixture model: derivations/gaussian-mixture.md
+      - Neural network and backpropagation: derivations/backpropagation.md
   - Data card: data_card.md
   - Decisions:
       - "0001: Tooling and structure": adr/0001-tooling-and-structure.md
