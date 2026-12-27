@@ -4,6 +4,7 @@ Newest entries go at the top.
 
 | Date | Milestone / step | What changed | Verified | Next step |
 |---|---|---|---|---|
+| 2026-12-27 | M5 / MNIST training | Mini-batch training loop, MNIST config, training script and results; 98.37% mean test accuracy over 3 seeds | 281 tests pass, 100% coverage; lint, types and docs build pass; results reproduced in a second run | MNIST report and model card |
 | 2026-12-27 | M5 / network and backpropagation | Multilayer perceptron with ReLU or sigmoid, backpropagation, gradient checking, derivation page and demo | 274 tests pass, 100% coverage; lint, types and docs build pass | Training on MNIST |
 | 2026-12-27 | M4 / code review | K-means no longer overflows on `uint8` data; clearer errors for too many centres and failed mixture fits; regularisation limit documented | 238 tests pass, 100% coverage; lint, types and docs build pass | M5: neural network |
 | 2026-12-27 | M4 / Gaussian mixture model | EM with full covariances, derivation page, demo over 10 seeds, README results | 226 tests pass, 100% coverage; lint, types and docs build pass | M5: neural network |

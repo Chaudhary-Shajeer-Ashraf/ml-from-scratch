@@ -63,3 +63,35 @@ describe areas, not individual people.
 - **Known problems:** the dataset is very small and contains one duplicate row. Petal
   length and petal width are strongly correlated (0.96).
 - **Use in this project:** comparing algorithms only.
+
+## MNIST
+
+- **Used in:** `scripts/train_mnist.py`
+- **Source:** OpenML dataset 554, loaded with `sklearn.datasets.fetch_openml`. The script
+  checks the content against the SHA-256 checksum in `configs/mnist.toml`.
+- **Reference:** Y. LeCun, L. Bottou, Y. Bengio and P. Haffner, "Gradient-Based Learning
+  Applied to Document Recognition", *Proceedings of the IEEE*, 86 (1998), 2278–2324
+
+### Content
+
+70,000 images of 28×28 pixels with values from 0 to 255, no missing values and no exact
+duplicates. There are 6,313 to 7,877 images per digit. Half of the images come from US
+Census Bureau employees and half from high-school students. The files contain no names or
+other details about the writers.
+
+### Known problems
+
+- The digits are centred, scaled and cleaned, so accuracy on photos or scanned forms would
+  be lower.
+- The writers are from one country. Other ways of writing digits, such as a 7 with a
+  crossbar, may be rare.
+- The test set has been used in research since 1998, so published results are partly tuned
+  to it.
+
+### Use in this project
+
+- The official split is used: the first 60,000 images for training and the last 10,000 for
+  testing. The original authors kept the writers of the two sets apart.
+- 10,000 random training images (seed 0) are held out to choose the settings. They can
+  share writers with the other training images, so validation accuracy may be too high.
+- Pixels are divided by 255.

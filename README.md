@@ -83,6 +83,27 @@ The pages on [PCA](docs/derivations/pca.md), [k-means](docs/derivations/k-means.
 [Gaussian mixtures](docs/derivations/gaussian-mixture.md) contain the maths, more results
 and limitations.
 
+### Neural network on MNIST
+
+A network with one hidden layer of 256 ReLU units, trained with our own backpropagation and
+Adam. Accuracy on the 10,000 official test images:
+
+| Model | Test accuracy | Lowest and highest of 3 seeds |
+|---|---|---|
+| Most common class | 11.35% | |
+| Softmax regression | 92.80% | 92.77% to 92.83% |
+| Neural network | 98.37% | 98.31% to 98.50% |
+
+The settings were chosen on 10,000 held-out training images, and the test images were used
+only for the final networks. The rules are in [mnist.toml](configs/mnist.toml), and every
+run is in [mnist.json](results/mnist.json). The gradients match numerical gradients with a
+relative error below 1e-6. The maths is on the
+[backpropagation page](docs/derivations/backpropagation.md).
+
+Training one final network took about 100 seconds on one core of a laptop CPU (Intel
+i5-10210U), with four processes running in parallel. The complete experiment took about 4
+minutes.
+
 ## How to run
 
 Requires [conda](https://conda-forge.org/download/), [uv](https://docs.astral.sh/uv/) and
@@ -94,7 +115,8 @@ conda activate ml-from-scratch
 make setup
 make lint test
 make docs-serve
-make report  # re-run the notebook report
+make report  # re-run the notebook reports
+make train   # train the network on MNIST
 ```
 
 ## License

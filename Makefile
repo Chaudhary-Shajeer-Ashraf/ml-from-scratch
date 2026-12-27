@@ -1,4 +1,4 @@
-.PHONY: env setup format lint test docs docs-serve report
+.PHONY: env setup format lint test docs docs-serve report train
 
 ENV_NAME := ml-from-scratch
 
@@ -31,3 +31,6 @@ docs-serve:  ## Preview the docs at http://127.0.0.1:8000
 
 report:  ## Re-run the notebook reports (downloads the data on first use)
 	uv run jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
+
+train:  ## Train the network on MNIST (downloads 15 MB on first use, takes minutes)
+	OPENBLAS_NUM_THREADS=1 uv run python scripts/train_mnist.py

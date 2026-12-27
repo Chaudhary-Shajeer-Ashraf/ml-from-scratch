@@ -141,10 +141,31 @@ separates them. Accuracy on 400 noisy test points, from
 | Network with 16 hidden units, ReLU | 100.0% |
 | Network with 16 hidden units, sigmoid | 99.0% |
 
+## Result on MNIST
+
+`scripts/train_mnist.py` follows rules that were fixed in `configs/mnist.toml` before the
+first run. Each combination was trained for 15 epochs with Adam, batches of 128 images and
+a cosine learning-rate schedule. Accuracy on 10,000 held-out training images:
+
+| Hidden units | Learning rate 0.0003 | 0.001 | 0.003 |
+|---|---|---|---|
+| none (softmax regression) | 90.79% | 91.84% | 92.06% |
+| 128 | 95.84% | 97.30% | 97.90% |
+| 256 | 96.66% | 97.64% | 97.99% |
+
+The best network and the best softmax regression were trained again on all 60,000 images
+with three new seeds, and only then measured on the 10,000 test images. The network reaches
+**98.37%** on average (98.31% to 98.50%), and softmax regression 92.80%.
+
+- The best learning rate is the largest one in the grid, so a larger one might be better.
+  The grid was not extended, because the rules were fixed before the experiment.
+- The final training loss is about 0.001, so the network fits the training images almost
+  perfectly. More data or regularisation would probably help more than more training.
+
 ## Code and tests
 
-The network is in `src/mlscratch/neural_networks/mlp.py`, and gradient checking is in
-`gradient_check.py` in the same folder. The tests check that:
+The code is in `src/mlscratch/neural_networks/`: the network in `mlp.py`, gradient checking
+in `gradient_check.py` and mini-batch training in `training.py`. The tests check that:
 
 - the relative gradient error is below \(10^{-6}\) for networks with zero, one and two
   hidden layers, and for each layer separately
